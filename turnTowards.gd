@@ -1,4 +1,4 @@
-extends Node
+extends Reference
 
 
 func turn_towards(rot, pos1, pos2, smooth):

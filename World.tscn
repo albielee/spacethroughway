@@ -9,8 +9,10 @@
 [ext_resource path="res://Box.tscn" type="PackedScene" id=7]
 [ext_resource path="res://nebula_1.png" type="Texture" id=8]
 [ext_resource path="res://Sun.tscn" type="PackedScene" id=13]
+[ext_resource path="res://Game.gd" type="Script" id=14]
 
 [node name="World" type="Node"]
+script = ExtResource( 14 )
 
 [node name="StarsBackground" type="Sprite" parent="."]
 position = Vector2( 32, 0 )
@@ -103,6 +105,15 @@ position = Vector2( -560, 56 )
 [node name="Shark6" parent="Sharks" instance=ExtResource( 2 )]
 position = Vector2( -544, -24 )
 
+[node name="Shark7" parent="Sharks" instance=ExtResource( 2 )]
+position = Vector2( 330, -260 )
+
+[node name="Shark8" parent="Sharks" instance=ExtResource( 2 )]
+position = Vector2( 360, -230 )
+
+[node name="Shark9" parent="Sharks" instance=ExtResource( 2 )]
+position = Vector2( 300, -220 )
+
 [node name="Player" parent="." groups=[
 "Player",
 ] instance=ExtResource( 1 )]
@@ -114,6 +125,7 @@ position = Vector2( -424, -16 )
 position = Vector2( 88, 16 )
 
 [node name="Box2" parent="Boxes" instance=ExtResource( 7 )]
+position = Vector2( -150, 220 )
 
 [node name="Sun" parent="." instance=ExtResource( 13 )]
 

@@ -82,6 +82,8 @@ one_shot = true
 autostart = true
 
 [node name="PlayerDetection" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
 script = ExtResource( 4 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetection"]

@@ -20,7 +20,7 @@ func _ready():
 		var s = rand_range(0,1.5)+scl
 		light.set_texture_scale(s)
 		light.set_color(colors[rand_range(0,8)])
-		light.set_energy(3/s)
+		light.set_energy(1.1/s)
 		light.rotation_degrees = c*10
 		light.set_shadow_gradient_length(1.5)
 		light.set_shadow_smooth(0.1)

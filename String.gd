@@ -13,6 +13,7 @@ var lightLine: PoolVector2Array
 var count: int
 var initial_pos: Vector2
 var n = 0
+const ITERATIONS = 8
 
 #Rope is created with energy dispencers
 onready var energy_dispencer = get_parent()
@@ -35,17 +36,25 @@ func resize_arrays():
 	lightLine.resize(count)
 
 func init_position():
-	global_position = initial_pos
-	for i in range(count):
-		pos[i] = global_position + Vector2(constrain *i, 0)
-		pos_ex[i] = global_position + Vector2(constrain *i, 0)
-		lightLine[i] = pos[i]
+	#Points are stored in the dispencer's local space
 	position = Vector2.ZERO
+	for i in range(count):
+		pos[i] = Vector2(constrain * i, 0)
+		pos_ex[i] = pos[i]
+		lightLine[i] = pos[i]
+
+func set_color(c):
+	$Line2D.default_color = c
+	$LightLine.default_color = Color(c.r, c.g, c.b, 0.5)
 
 func _process(delta):
 	update_position(delta)
+	# Let the cable stretch so that it reaches the plug, with a little slack
+	var span = pos[0].distance_to(pos[count-1])
+	constrain = max(length, span * 1.08) / (count - 1)
 	update_points(delta)
-	update_distance()
+	for _i in range(ITERATIONS):
+		update_distance()
 
 	$Line2D.points = pos
 	$LightLine.points = pos

@@ -2,6 +2,7 @@ extends KinematicBody2D
 
 const MAX_SPEED = 100
 const FRICTION = 50
+const BITE_RANGE = 14
 
 enum STATE{
 	IDLE = 0,
@@ -15,7 +16,7 @@ export var acceleration = 50
 export var turnSpeed = 2
 export var targetRadius = 200
 
-var state = 0
+var state = STATE.WANDER
 var velocity = Vector2.ZERO
 
 onready var turn_towards = preload("res://turnTowards.gd").new()
@@ -33,7 +34,7 @@ func _ready():
 
 func _physics_process(delta):
 	match state:
-		STATE.WANDER:
+		STATE.IDLE, STATE.WANDER:
 			wander(delta)
 		STATE.CHASE:
 			chase(delta)
@@ -42,7 +43,16 @@ func _physics_process(delta):
 		STATE.ATTACK:
 			pass
 	particles.set_speed_scale(velocity.length()/100)
-	move_and_slide(velocity)
+	velocity = move_and_slide(velocity)
+	try_bite()
+
+func try_bite():
+	var player = playerDetection.player
+	if player != null and player.state == 1 and player.alive:
+		if global_position.distance_to(player.global_position) <= BITE_RANGE:
+			player.take_damage(global_position)
+			#Back off for a moment after biting
+			velocity = -velocity * 0.5
 	
 func rotate_shark(point, speed):
 	set_rotation(turn_towards.turn_towards(get_rotation(), point, get_global_position(), speed))
@@ -76,6 +86,8 @@ func wander(delta):
 	particles.set_process_material(partBlue)
 	
 	seek_player()
+	if state == STATE.CHASE:
+		return
 	if(wanderController.get_time_left() == 0):
 		update_wander()
 	
